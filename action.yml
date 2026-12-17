@@ -6,7 +6,7 @@ branding:
   color: green
 inputs:
   heartbeat:
-    description: "The HOMERUN_HEARTBEAT variable: pass `${{ vars.HOMERUN_HEARTBEAT }}`."
+    description: "The HOMERUN_HEARTBEAT variable (pass vars.HOMERUN_HEARTBEAT)."
     required: false
     default: ""
   os:
@@ -27,7 +27,7 @@ inputs:
     default: "180"
 outputs:
   runs-on:
-    description: "JSON for `runs-on: ${{ fromJSON(needs.<job>.outputs.runs-on) }}`."
+    description: "JSON for runs-on, read with fromJSON in the job that needs this one."
     value: ${{ steps.route.outputs.runs-on }}
   on-homerun:
     description: "true when the job goes to Homerun."
