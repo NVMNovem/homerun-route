@@ -7,3 +7,4 @@ GitHub-hosted Linux and macOS runners have, macOS's bash 3.2 included), no JavaS
 - Inputs reach the script through the environment, never interpolated into `run:`.
 - Releases are plain versions (`1.0.0`), no `v` prefix; the major tag `1` follows the newest.
 - Branches `<type>/<short-description>`, PR titles `<type>: <summary>` as in NVMNovem/homerun.
+- `action.yml` descriptions are parsed as expressions: never write `${{ … }}` in them.
