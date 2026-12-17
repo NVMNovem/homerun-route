@@ -1,0 +1,49 @@
+name: Homerun route
+description: Run a job on your Homerun Mac while it is there, and on a GitHub-hosted runner while it is not.
+author: Novem
+branding:
+  icon: home
+  color: green
+inputs:
+  heartbeat:
+    description: "The HOMERUN_HEARTBEAT variable: pass `${{ vars.HOMERUN_HEARTBEAT }}`."
+    required: false
+    default: ""
+  os:
+    description: "The job's operating system: linux or macos."
+    required: false
+    default: linux
+  labels:
+    description: "runs-on for Homerun, as a JSON list. Default: [\"self-hosted\",\"homerun\",\"Linux\"] (or \"macOS\")."
+    required: false
+    default: ""
+  fallback:
+    description: "runs-on when the Mac is away: a runner name or a JSON list. Default: ubuntu-24.04 (macos-15 for macos)."
+    required: false
+    default: ""
+  max-age:
+    description: "Seconds after which a heartbeat counts as gone."
+    required: false
+    default: "180"
+outputs:
+  runs-on:
+    description: "JSON for `runs-on: ${{ fromJSON(needs.<job>.outputs.runs-on) }}`."
+    value: ${{ steps.route.outputs.runs-on }}
+  on-homerun:
+    description: "true when the job goes to Homerun."
+    value: ${{ steps.route.outputs.on-homerun }}
+  reason:
+    description: "fresh, missing, malformed, stale, stopped or other-os."
+    value: ${{ steps.route.outputs.reason }}
+runs:
+  using: composite
+  steps:
+    - id: route
+      shell: bash
+      env:
+        HEARTBEAT: ${{ inputs.heartbeat }}
+        ROUTE_OS: ${{ inputs.os }}
+        ROUTE_LABELS: ${{ inputs.labels }}
+        ROUTE_FALLBACK: ${{ inputs.fallback }}
+        ROUTE_MAX_AGE: ${{ inputs.max-age }}
+      run: bash "$GITHUB_ACTION_PATH/route.sh"

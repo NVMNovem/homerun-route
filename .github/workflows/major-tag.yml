@@ -1,0 +1,19 @@
+name: Move the major tag
+# Publishing release 1.2.3 points the tag `1` at it, so `uses: NVMNovem/homerun-route@1` gets it.
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          [[ "$TAG" =~ ^([0-9]+)\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$TAG is not a plain version like 1.0.0"; exit 1; }
+          major=${BASH_REMATCH[1]}
+          git tag -f "$major" "$TAG"
+          git push -f origin "refs/tags/$major"

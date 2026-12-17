@@ -1,0 +1,39 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  script:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash test/route-test.sh
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: away
+        uses: ./
+        with:
+          heartbeat: ""
+      - id: beat
+        run: echo "value={\"at\":$(date +%s),\"os\":[\"linux\"],\"v\":1}" >> "$GITHUB_OUTPUT"
+      - id: home
+        uses: ./
+        with:
+          heartbeat: ${{ steps.beat.outputs.value }}
+      - name: Check the outputs
+        env:
+          AWAY: ${{ steps.away.outputs.runs-on }}
+          AWAY_REASON: ${{ steps.away.outputs.reason }}
+          HOME_ON: ${{ steps.home.outputs.on-homerun }}
+        run: |
+          test "$AWAY" = '"ubuntu-24.04"'
+          test "$AWAY_REASON" = missing
+          test "$HOME_ON" = true
