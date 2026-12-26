@@ -34,7 +34,7 @@ check "small skew"       "$home"            fresh     HEARTBEAT="$(beat -30)"
 check "stopped"          '"ubuntu-24.04"'   stopped   HEARTBEAT="$(beat 0 '[]')"
 check "macOS fallback"   '"macos-15"'       missing   ROUTE_OS=macos
 check "other OS"         '"macos-15"'       other-os  ROUTE_OS=macos HEARTBEAT="$(beat 10)"
-check "macOS served"     '["self-hosted","homerun","macOS"]' fresh ROUTE_OS=macos HEARTBEAT="$(beat 10 '["linux","macos"]')"
+check "macOS served"     '["self-hosted","homerun-macos","macOS"]' fresh ROUTE_OS=macos HEARTBEAT="$(beat 10 '["linux","macos"]')"
 check "custom labels"    '["self-hosted","homerun-swift"]'   fresh HEARTBEAT="$(beat 5)" ROUTE_LABELS='["self-hosted", "homerun-swift"]'
 check "custom fallback"  '"ubuntu-24.04-arm"' missing ROUTE_FALLBACK=ubuntu-24.04-arm
 check "list fallback"    '["self-hosted","big"]' missing ROUTE_FALLBACK='["self-hosted", "big"]'

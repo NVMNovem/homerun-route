@@ -5,8 +5,8 @@ set -euo pipefail
 
 os=$(tr '[:upper:]' '[:lower:]' <<<"${ROUTE_OS:-linux}")
 case "$os" in
-  linux) os_label=Linux; default_fallback=ubuntu-24.04 ;;
-  macos) os_label=macOS; default_fallback=macos-15 ;;
+  linux) os_label=Linux; product=homerun; default_fallback=ubuntu-24.04 ;;
+  macos) os_label=macOS; product=homerun-macos; default_fallback=macos-15 ;;
   *) echo "::error::os must be linux or macos, not $os"; exit 1 ;;
 esac
 max_age=${ROUTE_MAX_AGE:-180}
@@ -16,7 +16,7 @@ skew=60
 
 labels=${ROUTE_LABELS:-}
 if [[ -z "$labels" ]]; then
-  labels=$(jq -cn --arg os "$os_label" '["self-hosted","homerun",$os]')
+  labels=$(jq -cn --arg os "$os_label" --arg p "$product" '["self-hosted",$p,$os]')
 else
   labels=$(jq -c 'if type == "array" then . else error("labels must be a JSON list") end' <<<"$labels") \
     || { echo "::error::labels must be a JSON list"; exit 1; }

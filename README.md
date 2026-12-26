@@ -33,7 +33,7 @@ jobs:
 |---|---|---|
 | `heartbeat` | empty | Pass `${{ vars.HOMERUN_HEARTBEAT }}`. |
 | `os` | `linux` | `linux` or `macos`: which of the Mac's runners the job needs. |
-| `labels` | `["self-hosted","homerun","Linux"]` (`macOS` for macos) | `runs-on` on Homerun, as a JSON list, e.g. `["self-hosted","homerun-swift"]`. |
+| `labels` | `["self-hosted","homerun","Linux"]` (`["self-hosted","homerun-macos","macOS"]` for macos) | `runs-on` on Homerun, as a JSON list, e.g. `["self-hosted","homerun-swift"]`. |
 | `fallback` | `ubuntu-24.04` (`macos-15` for macos) | `runs-on` while the Mac is away: a runner name or a JSON list. |
 | `max-age` | `180` | Seconds after which a heartbeat counts as gone (three missed writes). |
 
