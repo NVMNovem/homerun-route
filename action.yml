@@ -14,7 +14,7 @@ inputs:
     required: false
     default: linux
   labels:
-    description: "runs-on for Homerun, as a JSON list. Default: [\"self-hosted\",\"homerun\",\"Linux\"] (or \"macOS\")."
+    description: "runs-on for Homerun, as a JSON list. Default: [\"self-hosted\",\"homerun\",\"Linux\"], for macos [\"self-hosted\",\"homerun-macos\",\"macOS\"]."
     required: false
     default: ""
   fallback:
